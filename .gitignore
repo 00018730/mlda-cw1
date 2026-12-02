@@ -10,5 +10,3 @@ venv/
 .DS_Store
 Thumbs.db
 
-# Generated model artefacts (rebuilt by the notebook)
-models/*.joblib

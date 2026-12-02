@@ -180,6 +180,14 @@ def build_preprocessor() -> ColumnTransformer:
     ], verbose_feature_names_out=False)
 
 
+def load_features(path=None) -> pd.DataFrame:
+    """Read the saved feature file, keeping categorical codes as strings (as in training)."""
+    from src.config import DATA_PROCESSED
+    path = path or DATA_PROCESSED / "hmda_nh_2024_features.csv"
+    return pd.read_csv(path, dtype={c: str for c in CATEGORICAL_FEATURES},
+                       float_precision="round_trip", low_memory=False)
+
+
 def prepare(df_raw: pd.DataFrame, verbose: bool = True) -> pd.DataFrame:
     """Full cleaning + feature engineering in one call."""
     return engineer(clean(df_raw, verbose=verbose))
