@@ -12,6 +12,8 @@ End-to-end ML project predicting whether a mortgage application is **approved (o
 ## Project structure
 ```
 data/raw/          raw downloaded CSV
+notebooks/         main analysis notebook (mlda_cw1.ipynb)
+reports/figures/   figures exported by the notebook
 src/               reusable Python modules
 ```
 
@@ -21,11 +23,12 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 python -m src.download_data
+jupyter notebook notebooks/mlda_cw1.ipynb
 ```
 
 ## Status
 - [x] Phase 1 – project setup and data acquisition
-- [ ] Phase 2 – exploratory data analysis
+- [x] Phase 2 – exploratory data analysis
 - [ ] Phase 3 – data preparation
 - [ ] Phase 4 – model training and evaluation
 - [ ] Phase 5 – Streamlit app
