@@ -1,0 +1,153 @@
+{
+  "final_model": "Gradient Boosting",
+  "thresholds": {
+    "Baseline (majority)": 0.5,
+    "Logistic Regression": 0.6399999999999999,
+    "Random Forest": 0.5399999999999999,
+    "Gradient Boosting": 0.62
+  },
+  "validation": {
+    "Baseline (majority)": {
+      "ROC-AUC": 0.5,
+      "PR-AUC": 0.2387,
+      "Recall (TPR)": 0.0,
+      "Specificity (TNR)": 1.0,
+      "Precision": 0.0,
+      "F1": 0.0,
+      "Balanced accuracy": 0.5,
+      "Accuracy": 0.7613,
+      "Threshold": 0.5
+    },
+    "Logistic Regression": {
+      "ROC-AUC": 0.8151,
+      "PR-AUC": 0.6762,
+      "Recall (TPR)": 0.5862,
+      "Specificity (TNR)": 0.8855,
+      "Precision": 0.616,
+      "F1": 0.6007,
+      "Balanced accuracy": 0.7358,
+      "Accuracy": 0.814,
+      "Threshold": 0.64
+    },
+    "Random Forest": {
+      "ROC-AUC": 0.8765,
+      "PR-AUC": 0.7823,
+      "Recall (TPR)": 0.6111,
+      "Specificity (TNR)": 0.9486,
+      "Precision": 0.7886,
+      "F1": 0.6886,
+      "Balanced accuracy": 0.7799,
+      "Accuracy": 0.8681,
+      "Threshold": 0.54
+    },
+    "Gradient Boosting": {
+      "ROC-AUC": 0.8747,
+      "PR-AUC": 0.7826,
+      "Recall (TPR)": 0.6225,
+      "Specificity (TNR)": 0.9451,
+      "Precision": 0.7804,
+      "F1": 0.6926,
+      "Balanced accuracy": 0.7838,
+      "Accuracy": 0.8681,
+      "Threshold": 0.62
+    }
+  },
+  "test": {
+    "Baseline (majority)": {
+      "ROC-AUC": 0.5,
+      "PR-AUC": 0.2387,
+      "Recall (TPR)": 0.0,
+      "Specificity (TNR)": 1.0,
+      "Precision": 0.0,
+      "F1": 0.0,
+      "Balanced accuracy": 0.5,
+      "Accuracy": 0.7613,
+      "Threshold": 0.5
+    },
+    "Logistic Regression": {
+      "ROC-AUC": 0.8209,
+      "PR-AUC": 0.6839,
+      "Recall (TPR)": 0.5883,
+      "Specificity (TNR)": 0.8879,
+      "Precision": 0.622,
+      "F1": 0.6047,
+      "Balanced accuracy": 0.7381,
+      "Accuracy": 0.8164,
+      "Threshold": 0.64
+    },
+    "Random Forest": {
+      "ROC-AUC": 0.8774,
+      "PR-AUC": 0.7886,
+      "Recall (TPR)": 0.614,
+      "Specificity (TNR)": 0.9545,
+      "Precision": 0.8086,
+      "F1": 0.698,
+      "Balanced accuracy": 0.7842,
+      "Accuracy": 0.8732,
+      "Threshold": 0.54
+    },
+    "Gradient Boosting": {
+      "ROC-AUC": 0.8749,
+      "PR-AUC": 0.7849,
+      "Recall (TPR)": 0.6246,
+      "Specificity (TNR)": 0.9466,
+      "Precision": 0.7858,
+      "F1": 0.696,
+      "Balanced accuracy": 0.7856,
+      "Accuracy": 0.8698,
+      "Threshold": 0.62
+    }
+  },
+  "best_params": {
+    "Logistic Regression": {
+      "C": 14.528246637516036,
+      "penalty": "l2"
+    },
+    "Random Forest": {
+      "max_depth": 20,
+      "max_features": 0.3,
+      "min_samples_leaf": 6,
+      "n_estimators": 341
+    },
+    "Gradient Boosting": {
+      "l2_regularization": 0.3974313630683448,
+      "learning_rate": 0.020301330868858616,
+      "max_iter": 288,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 17
+    }
+  },
+  "cv_best_roc_auc": {
+    "Logistic Regression": 0.8213,
+    "Random Forest": 0.8741,
+    "Gradient Boosting": 0.8762
+  },
+  "permutation_importance": {
+    "dti": 0.42232,
+    "loan_purpose": 0.06006,
+    "aus": 0.05346,
+    "loan_to_value_ratio": 0.03768,
+    "loan_term": 0.03439,
+    "loan_type": 0.03085,
+    "log_property_value": 0.02038,
+    "log_loan_to_income": 0.00974,
+    "aus_used": 0.00961,
+    "log_income": 0.00598,
+    "preapproval_requested": 0.00582,
+    "open_end_credit": 0.00573,
+    "occupancy_type": 0.00294,
+    "submission_of_application": 0.0026,
+    "income_to_area_median": 0.00222,
+    "log_loan_amount": 0.00206,
+    "has_coapplicant": 0.00205,
+    "business_purpose": 0.00152,
+    "lien_status": 0.00125,
+    "manufactured_home": 0.00118,
+    "tract_population": 0.00039,
+    "tract_to_msa_income_percentage": 0.00032,
+    "county": 1e-05,
+    "non_conforming": 1e-05,
+    "dti_missing": 0.0,
+    "tract_median_age_of_housing_units": -5e-05
+  }
+}
