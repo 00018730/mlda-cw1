@@ -27,9 +27,10 @@ def make_estimator(name: str, **params):
     raise ValueError(name)
 
 
-def make_pipeline(name: str, **params) -> Pipeline:
+def make_pipeline(name: str, prep_options: dict | None = None, **params) -> Pipeline:
     """Preprocessing + model in one object, so CV never leaks statistics across folds."""
-    return Pipeline([("prep", build_preprocessor()), ("model", make_estimator(name, **params))])
+    return Pipeline([("prep", build_preprocessor(**(prep_options or {}))),
+                     ("model", make_estimator(name, **params))])
 
 
 # Search spaces (keys use the pipeline step prefix "model__")

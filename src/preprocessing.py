@@ -9,7 +9,7 @@ from sklearn.compose import ColumnTransformer
 from sklearn.impute import SimpleImputer
 from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import OneHotEncoder, StandardScaler
+from sklearn.preprocessing import MinMaxScaler, OneHotEncoder, RobustScaler, StandardScaler
 
 from src.config import RANDOM_STATE
 
@@ -161,21 +161,27 @@ def split(data: pd.DataFrame, test_size=0.15, val_size=0.15):
     return train, val, test
 
 
-def build_preprocessor() -> ColumnTransformer:
-    """Imputation, scaling and encoding. Fitted on training data only."""
+def build_preprocessor(num_impute: str = "median", scaler: str = "standard",
+                       add_indicator: bool = True, min_frequency: int = 30) -> ColumnTransformer:
+    """Imputation, scaling and encoding. Fitted on training data only.
+
+    The options exist so the Streamlit app can demonstrate alternative preprocessing choices;
+    the defaults are the ones justified in the notebook.
+    """
+    scalers = {"standard": StandardScaler(), "robust": RobustScaler(),
+               "minmax": MinMaxScaler(), "none": "passthrough"}
     numeric = Pipeline([
-        ("impute", SimpleImputer(strategy="median", add_indicator=True)),
-        ("scale", StandardScaler()),
+        ("impute", SimpleImputer(strategy=num_impute, add_indicator=add_indicator)),
+        ("scale", scalers[scaler]),
     ])
-    binary = "passthrough"
     categorical = Pipeline([
         ("impute", SimpleImputer(strategy="most_frequent")),
         ("onehot", OneHotEncoder(handle_unknown="infrequent_if_exist",
-                                 min_frequency=30, sparse_output=False)),
+                                 min_frequency=min_frequency, sparse_output=False)),
     ])
     return ColumnTransformer([
         ("num", numeric, NUMERIC_FEATURES),
-        ("bin", binary, BINARY_FEATURES),
+        ("bin", "passthrough", BINARY_FEATURES),
         ("cat", categorical, CATEGORICAL_FEATURES),
     ], verbose_feature_names_out=False)
 
