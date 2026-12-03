@@ -20,15 +20,37 @@ src/               reusable Python modules (shared by notebook and app)
 Home.py, pages/    multi-page Streamlit app
 ```
 
-## Setup (Windows, PowerShell)
+## Live app
+**Streamlit Community Cloud:** _link added after deployment_
+
+## Reproducing the project
+All dependency versions are pinned in `requirements.txt` and locked (including transitive dependencies, for Windows, macOS and Linux) in `uv.lock`. Python 3.10–3.13 is supported.
+
+### Option 1 – uv (recommended, uses the lock file)
+```bash
+pip install uv
+uv sync --frozen                         # creates .venv with the exact locked versions
+uv run python -m src.download_data       # optional: the dataset is already in data/raw
+uv run jupyter notebook notebooks/mlda_cw1.ipynb
+uv run streamlit run Home.py             # http://localhost:8501
+```
+
+### Option 2 – pip and venv (Windows PowerShell)
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-python -m src.download_data
-jupyter notebook notebooks/mlda_cw1.ipynb   # run the analysis
-streamlit run Home.py                        # launch the app at http://localhost:8501
+jupyter notebook notebooks/mlda_cw1.ipynb
+streamlit run Home.py
 ```
+
+### Option 3 – Docker
+```bash
+docker build -t mlda-cw1 .
+docker run -p 8501:8501 mlda-cw1         # http://localhost:8501
+```
+
+Running the notebook top to bottom regenerates the processed dataset, the figures, `models/final_model.joblib` and `reports/results.json` (about 7 minutes on a 2-core machine). All randomness is fixed with `random_state = 42`.
 
 ## Streamlit app pages
 | Page | Content |
@@ -48,10 +70,14 @@ streamlit run Home.py                        # launch the app at http://localhos
 | Random Forest | 0.877 | 0.789 | 0.614 | 0.809 | 0.698 |
 | **Gradient Boosting (final)** | 0.875 | 0.785 | 0.625 | 0.786 | 0.696 |
 
+## Licence
+- **Code:** MIT – see `LICENSE`.
+- **Data:** HMDA data are published by the FFIEC/CFPB as U.S. federal government works and are not subject to copyright (17 U.S.C. § 105). Applicant-level fields are modified by the regulator to protect privacy.
+
 ## Status
 - [x] Phase 1 – project setup and data acquisition
 - [x] Phase 2 – exploratory data analysis
 - [x] Phase 3 – data preparation
 - [x] Phase 4 – model training and evaluation
 - [x] Phase 5 – Streamlit app
-- [ ] Phase 6 – reproducibility and deployment
+- [x] Phase 6 – reproducibility (uv.lock, Dockerfile)
