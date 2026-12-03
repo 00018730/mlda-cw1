@@ -21,7 +21,7 @@ Home.py, pages/    multi-page Streamlit app
 ```
 
 ## Live app
-**Streamlit Community Cloud:** _link added after deployment_
+**Streamlit Community Cloud:** https://mlda-cw1-00018730.streamlit.app/
 
 ## Reproducing the project
 All dependency versions are pinned in `requirements.txt` and locked (including transitive dependencies, for Windows, macOS and Linux) in `uv.lock`. Python 3.10–3.13 is supported.
