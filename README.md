@@ -16,7 +16,8 @@ data/processed/    cleaned, feature-engineered dataset
 notebooks/         main analysis notebook (mlda_cw1.ipynb)
 models/            trained final model (Gradient Boosting pipeline)
 reports/           results.json, test predictions, figures
-src/               reusable Python modules
+src/               reusable Python modules (shared by notebook and app)
+Home.py, pages/    multi-page Streamlit app
 ```
 
 ## Setup (Windows, PowerShell)
@@ -25,8 +26,19 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 python -m src.download_data
-jupyter notebook notebooks/mlda_cw1.ipynb
+jupyter notebook notebooks/mlda_cw1.ipynb   # run the analysis
+streamlit run Home.py                        # launch the app at http://localhost:8501
 ```
+
+## Streamlit app pages
+| Page | Content |
+|---|---|
+| Home | Business question, key figures, navigation |
+| 📊 Explore Data | Filters, summary statistics, distributions, denial rates, correlation matrix, missing values |
+| 🧹 Preprocessing | Leakage/protected columns, cleaning log, interactive imputation & scaling comparison, split |
+| 🤖 Train Models | Train LR / RF / Gradient Boosting live with chosen hyperparameters and preprocessing |
+| 🔮 Predict | Score a new application, with a debt-to-income what-if curve |
+| 📈 Evaluation Dashboard | Test-set comparison, ROC/PR curves, threshold explorer, feature importance, fairness audit |
 
 ## Results (held-out test set)
 | Model | ROC-AUC | PR-AUC | Recall | Precision | F1 |
@@ -41,5 +53,5 @@ jupyter notebook notebooks/mlda_cw1.ipynb
 - [x] Phase 2 – exploratory data analysis
 - [x] Phase 3 – data preparation
 - [x] Phase 4 – model training and evaluation
-- [ ] Phase 5 – Streamlit app
+- [x] Phase 5 – Streamlit app
 - [ ] Phase 6 – reproducibility and deployment
